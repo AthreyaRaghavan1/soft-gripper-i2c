@@ -9,14 +9,14 @@
 //   'C' (0x43) -> close gripper (servos to CLOSE_ANGLE)
 //   'S' (0x53) -> status request; next I2C read returns 0=open, 1=closed
 //
-// Wiring: servo signals on pins 2..7, I2C on SDA/SCL (A4/A5 on Uno),
+// Wiring: servo signals on pins 2..3, I2C on SDA/SCL (A4/A5 on Uno),
 // common GND between Arduino, servo supply and host.
 
 #include <Servo.h>
 #include <Wire.h>
 
 const uint8_t I2C_ADDRESS = 0x08;
-const uint8_t NUM_SERVOS  = 6;
+const uint8_t NUM_SERVOS  = 2;  // 2 gripper servos; planned expansion up to 6 for arm joints
 const uint8_t FIRST_PIN   = 2;
 const int OPEN_ANGLE      = 90;
 const int CLOSE_ANGLE     = 120;
@@ -66,7 +66,7 @@ void onRequest() {
 
 void setup() {
   Serial.begin(115200);
-  for (uint8_t i = 0; i < NUM_SERVOS; i++) {   // attach ALL six servos
+  for (uint8_t i = 0; i < NUM_SERVOS; i++) {   // attach gripper servos
     servo[i].attach(FIRST_PIN + i);
   }
   setAll(OPEN_ANGLE);
